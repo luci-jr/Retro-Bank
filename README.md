@@ -18,32 +18,93 @@
 
 > _"Access the banking mainframe and manage your finances in Go!"_ 📟
 
+---
+
+```text
+🎮 [ B O O T _ S E Q U E N C E ]
+> STARTING_SYSTEM..................... [OK]
+> LOADING_GO_MODULES.................. [OK]
+> CHECKING_OOP_INTEGRITY.............. [OK]
+> SYSTEM_READY.
+```
+
 </div>
 
----
+<br>
 
-## 💾 About
+## 💾 [ ABOUT THE SYSTEM ]
 
-A terminal-based banking simulator written entirely in **Go (Golang)**, focused on applying **Object-Oriented concepts** (composition, encapsulation, pointer receivers, and interfaces) without traditional classes.
-
----
-
-## 🕹️ Features
-
-- [x] **Account Creation:** Checking and Savings accounts.
-- [x] **Core Operations:** Deposits, withdrawals, and balance checks.
-- [x] **Transfers:** Transfer funds between accounts.
-- [x] **Bill Payments:** Polymorphic payment handling via Go interfaces.
-- [x] **Encapsulation:** Protected balance fields mutated exclusively via methods.
+This project is built entirely in **Go (Golang)**, focused on applying **Object-Oriented Programming (OOP)** concepts in a language without traditional classes. Through this CLI (Command Line Interface), you can simulate real banking operations directly in the terminal.
 
 ---
 
-## 🚀 How to Run
+## 🕹️ [ FEATURES ]
 
+- [x] **Account Creation**: Checking and Savings accounts.
+- [x] **Core Operations**: Withdrawals, deposits, and balance checks.
+- [x] **Transfers**: Send funds between accounts.
+- [x] **Bill Payments**: Uses Go interfaces so payments work with any valid account type.
+- [x] **Encapsulation**: Protects account balance from direct external mutation.
+
+---
+
+## ⚙️ [ GO FEATURES USED ]
+
+This banking simulator leverages the following Go language features:
+
+*   **`Structs` (Data Structures):** Core building blocks replacing classic "Classes".
+    *   `Titular`: Holds customer data (Name, Tax ID, Occupation).
+    *   `ContaCorrente` / `ContaPoupanca`: Embed `Titular` via composition and track branch, account number, and `saldo` (balance).
+*   **Pointer Receiver `Methods` (`*`):** `Depositar`, `Sacar`, and `Transferir` use pointer receivers to mutate the real balance in memory.
+*   **`Interfaces` (Polymorphism):** The `verificarConta` interface allows `PagarBoleto` to accept both `ContaCorrente` and `ContaPoupanca` without duplicating code.
+*   **Standard `fmt` Package:** Used for terminal I/O, string formatting, and printing statements.
+
+---
+
+## 🚀 [ OPERATION MANUAL ]
+
+### Prerequisites
+* **Go** compiler installed on your machine.
+
+### How to Run
+
+**1. Clone the repository:**
 ```bash
 git clone https://github.com/luci-jr/Retro-Bank.git
+```
+
+**2. Enter the project directory:**
+```bash
 cd Retro-Bank
+```
+
+**3. Run the application:**
+```bash
 go run retroBank.go
 ```
 
-> For the Portuguese version, see [README.pt-BR.md](README.pt-BR.md).
+---
+
+## 🖨️ [ EXPECTED OUTPUT ]
+
+When executed, the terminal displays operations styled like a classic CRT monitor:
+
+```text
+Deposito realizado com sucesso!
+Saldo atual: R$ 1000
+Pagamento de boleto realizado com sucesso!
+Saldo atual: R$ 500
+--- Saldo final: R$ 500 ---
+
+Deposito realizado com sucesso!
+Saldo atual: R$ 2000
+Saldo insuficiente para Pagamento de boleto 
+O saldo se mantem em: R$ 10
+--- Consulta final: R$ 10 ---
+```
+
+---
+
+<div align="center">
+  <i>Built while studying the Go Track. End of File (EOF).</i> 👾
+</div>
